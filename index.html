@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1420" />
+    <title>Carreras en la costa</title>
+    <meta name="description" content="Carreras arcade en 3D por un circuito costero al atardecer. Gratis y en el navegador." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Carreras" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <!-- data-screen indica la pantalla visible: menu, garage, settings, race, pause o results -->
+  <body data-screen="loading">
+    <canvas id="game"></canvas>
+    <div id="fps"></div>
+    <div id="loading" role="status"><span>Preparando la carrera…</span><i></i></div>
+
+    <div id="hud">
+      <div id="race-info">
+        <div id="position"><b id="position-value">6</b><span id="position-total">/6</span></div>
+        <div id="times">
+          <span id="lap">Vuelta 1/3</span>
+          <span id="race-time">0:00.0</span>
+        </div>
+        <canvas id="minimap"></canvas>
+      </div>
+      <div id="message" aria-live="polite"></div>
+      <div id="dashboard">
+        <div id="gear">1</div>
+        <div>
+          <div id="speed"><b id="speed-value">0</b><span>km/h</span></div>
+          <div id="rpm"><i id="rpm-fill"></i></div>
+        </div>
+      </div>
+      <div id="nitro"><i id="nitro-fill"></i></div>
+    </div>
+
+    <div id="controls">
+      <div class="group left">
+        <div class="button" id="btn-left"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg></div>
+        <div class="button" id="btn-right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg></div>
+      </div>
+      <div class="group right">
+        <div class="button" id="btn-brake">DERRAPE</div>
+        <div class="button" id="btn-nitro">NITRO</div>
+      </div>
+    </div>
+    <button id="btn-pause" data-action="pause" aria-label="Pausa">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+    </button>
+
+    <section class="screen side" id="menu">
+      <h1>Carreras<br />en la costa</h1>
+      <button class="main" data-action="race">Correr</button>
+      <button data-action="garage">Garaje</button>
+      <button data-action="settings">Ajustes</button>
+      <p class="keys">← → girar · Espacio derrape · Mayús nitro<br />R recolocar · Esc pausa</p>
+    </section>
+
+    <section class="screen side" id="garage">
+      <div class="car-name">
+        <button data-action="previous-car" aria-label="Coche anterior"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg></button>
+        <div><h2 id="garage-name"></h2><span id="garage-type"></span></div>
+        <button data-action="next-car" aria-label="Coche siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg></button>
+      </div>
+      <dl id="garage-stats"></dl>
+      <button class="main" data-action="menu">Elegir este coche</button>
+    </section>
+
+    <p id="notice" role="status"></p>
+
+    <section class="screen side" id="settings">
+      <div class="settings-top">
+        <h2>Ajustes</h2>
+        <div class="choices" id="quality" role="group" aria-label="Calidad"></div>
+        <button class="main" data-action="close-settings">Listo</button>
+      </div>
+      <div id="toggles"></div>
+    </section>
+
+    <section class="screen center" id="pause">
+      <h2>Pausa</h2>
+      <button class="main" data-action="resume">Continuar</button>
+      <button data-action="race">Reiniciar carrera</button>
+      <button data-action="settings">Ajustes</button>
+      <button data-action="menu">Salir al menú</button>
+    </section>
+
+    <section class="screen center" id="results">
+      <h2 id="results-title"></h2>
+      <table>
+        <thead><tr><th></th><th>Piloto</th><th>Coche</th><th>Tiempo</th><th>Mejor vuelta</th></tr></thead>
+        <tbody id="results-rows"></tbody>
+      </table>
+      <div class="row">
+        <button class="main" data-action="race">Correr otra vez</button>
+        <button data-action="garage">Garaje</button>
+        <button data-action="menu">Menú</button>
+      </div>
+    </section>
+
+    <div id="rotate">Gira el móvil para jugar en horizontal</div>
+
+    <script type="module" src="/src/start.ts"></script>
+  </body>
+</html>
